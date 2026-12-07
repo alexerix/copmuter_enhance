@@ -4,14 +4,16 @@ CC = cl
 
 SRCS =	listing_0039.c	\
 		disassembly.c	\
-		log.c
+		log.c			\
+		mov.c
 
 HDRS =	disassembly.h	\
-		log.h
+		log.h			\
+		mov.h
 
 OBJS =$(SRCS:.c=.obj)
 
-all: $(NAME)
+build: $(NAME)
 
 $(NAME): $(OBJS)
 	$(CC) $(OBJS) /Fe$(NAME)
@@ -25,4 +27,4 @@ clean:
 fclean: clean
 	rm -f $(NAME).exe
 
-.PHONY: all clean fclean
+.PHONY: build clean fclean

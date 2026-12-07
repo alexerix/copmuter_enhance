@@ -5,7 +5,7 @@
 # define STDOUT 1
 # define STDERR 2
 
-# define BUFFER_SIZE 5
+# define BUFFER_SIZE 64
 
 typedef struct BUFFER
 {
@@ -15,5 +15,6 @@ typedef struct BUFFER
 } BUFFER;
 
 int print_formated(int fd, const char *fmt, ...);
+int print_errno(void);
 
 #endif

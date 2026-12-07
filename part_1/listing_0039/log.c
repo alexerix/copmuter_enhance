@@ -1,11 +1,23 @@
 #include <stdarg.h>
 #include <io.h>
+#include <errno.h>
+#include <string.h>
 
 #include "log.h"
 
-static void put_str(int fd, BUFFER *buffer, const char *str);
 static void put_char(int fd, BUFFER *buffer, char c);
+static void put_str(int fd, BUFFER *buffer, const char *str);
 static void put_int(int fd, BUFFER *buffer, int n);
+
+int print_formated(int fd, const char *fmt, ...);
+int print_errno(void);
+
+int print_errno(void)
+{
+	int err = errno;
+	print_formated(STDERR, "%s\n", strerror(err));
+	return -1;
+}
 
 int print_formated(int fd, const char *fmt, ...)
 {
@@ -43,15 +55,7 @@ int print_formated(int fd, const char *fmt, ...)
 static void put_str(int fd, BUFFER *buffer, const char *str)
 {
 	while(*str)
-	{
-		if (buffer->capacity == BUFFER_SIZE)
-		{
-			_write(fd, buffer->array, buffer->capacity);
-			buffer->written += buffer->capacity;
-			buffer->capacity = 0;
-		}
-		buffer->array[buffer->capacity++] = *str++;
-	}
+		put_char(fd, buffer, *str++);
 }
 
 static void put_char(int fd, BUFFER *buffer, char c)
@@ -66,21 +70,19 @@ static void put_char(int fd, BUFFER *buffer, char c)
 
 static void put_int(int fd, BUFFER *buffer, int nb)
 {
-	int n = nb;
-	unsigned int digits = 0;
-	int pow = 1;
-	while (n)
+	if (nb < 0)
 	{
-		digits++;
-		n /= 10;
+		put_char(fd, buffer, '-');
+		nb *= -1;
 	}
-	while (digits)
+	int pow = 1;
+	while (nb / pow > 10)
+		pow *= 10;
+	while (nb > 9)
 	{
-		pow = 1;
-		for (int i = 0; i < digits - 1; i++)
-			pow *= 10;
 		put_char(fd, buffer, '0' + nb / pow);
 		nb %= pow;
-		digits--;
+		pow /= 10;
 	}
+	put_char(fd, buffer, '0' + nb);
 }
