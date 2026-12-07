@@ -11,7 +11,7 @@ int main(int argc, char **argv)
 	}
 	else
 	{
-		fprintf(stderr, "Wrong input!\n");
+		fprintf(2, "Wrong input!\n");
 		exit_status = 1;
 	}
 	return exit_status;
