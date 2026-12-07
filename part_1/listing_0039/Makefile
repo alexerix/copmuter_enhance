@@ -2,10 +2,12 @@ NAME = prog
 
 CC = cl
 
-SRCS =	listing_0039.c \
-		disassembly.c
+SRCS =	listing_0039.c	\
+		disassembly.c	\
+		log.c
 
-HDRS = disassembly.h
+HDRS =	disassembly.h	\
+		log.h
 
 OBJS =$(SRCS:.c=.obj)
 

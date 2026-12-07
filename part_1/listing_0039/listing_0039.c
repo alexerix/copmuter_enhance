@@ -1,5 +1,5 @@
-#include <stdio.h>
 #include "disassembly.h"
+#include "log.h"
 
 int main(int argc, char **argv)
 {
@@ -11,7 +11,7 @@ int main(int argc, char **argv)
 	}
 	else
 	{
-		fprintf(2, "Wrong input!\n");
+		print_formated(STDERR, "Wrong input!\n");
 		exit_status = 1;
 	}
 	return exit_status;
