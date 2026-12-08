@@ -42,6 +42,8 @@ int print_formated(int fd, const char *fmt, ...)
 				put_str(fd, &buffer, va_arg(args, const char*));
 			else if (*fmt == 'd')
 				put_int(fd, &buffer, va_arg(args, int));
+			else if (*fmt == 'c')
+				put_char(fd, &buffer, va_arg(args, int));
 			else
 				break;
 			fmt++;
@@ -78,11 +80,10 @@ static void put_int(int fd, BUFFER *buffer, int nb)
 	int pow = 1;
 	while (nb / pow > 10)
 		pow *= 10;
-	while (nb > 9)
+	while (pow)
 	{
 		put_char(fd, buffer, '0' + nb / pow);
 		nb %= pow;
 		pow /= 10;
 	}
-	put_char(fd, buffer, '0' + nb);
 }

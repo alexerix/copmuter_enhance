@@ -26,8 +26,14 @@ int disassembly(char *file_path)
 			break;
 		if (byte_1 >> 2 == 0b100010)
 			status = mov_0(byte_1, fd);
+		else if (byte_1 >> 1 == 0b1100011)
+			status = mov_1(byte_1, fd);
 		else if (byte_1 >> 4 == 0b1011)
 			status = mov_2(byte_1, fd);
+		else if (byte_1 >> 1 == 0b1010000)
+			status = mov_3(byte_1, fd);
+		else if (byte_1 >> 1 == 0b1010001)
+			status = mov_4(byte_1, fd);
 	}
 	if (_close(fd) < 0)
 		return print_errno();
