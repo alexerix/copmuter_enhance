@@ -1,7 +1,7 @@
 #include <io.h>
 #include "mov.h"
 #include "log.h"
-#include <stdio.h>
+
 char *mfe[] = {"bx + si", "bx + di", "bp + si", "bp + di", "si", "di", "", "bx"};
 char *rfe[] = {"al", "cl", "dl", "bl", "ah", "ch", "dh", "bh", "ax", "cx", "dx", "bx", "sp", "bp", "si", "di"};
 
