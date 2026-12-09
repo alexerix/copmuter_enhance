@@ -7,9 +7,10 @@ CFLAGS = /nologo /Iinclude
 BIN_DIR = bin
 
 SRCS =	src\main.c	\
-		src\disassembly.c
-
-HDRS =	include\disassembly.h
+		src\disassembly.c	\
+		src\add_sub_cmp.c	\
+		src\field_encodings.c	\
+		src\jmp.c
 
 OBJS_TMP = $(SRCS:src\=bin\)
 OBJS = $(OBJS_TMP:.c=.obj)
@@ -28,9 +29,10 @@ $(OBJS): $(HEADERS)
 	$(CC) $(CFLAGS) /Fo$(BIN_DIR)\ /c $<
 
 clean:
-	@if not exist $(BIN_DIR) rmdir /s /q $(BIN_DIR)
+	del /q $(BIN_DIR)
+	rmdir $(BIN_DIR)
 
 fclean: clean
-	@if exist $(NAME) del /q $(NAME)
+	del /q $(NAME).exe
 
-re: fclean all
+re: fclean clean all
