@@ -78,7 +78,7 @@ static void put_int(int fd, BUFFER *buffer, int nb)
 		nb *= -1;
 	}
 	int pow = 1;
-	while (nb / pow > 10)
+	while (nb / pow >= 10)
 		pow *= 10;
 	while (pow)
 	{

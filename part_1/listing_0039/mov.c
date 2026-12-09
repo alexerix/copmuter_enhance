@@ -2,7 +2,7 @@
 #include "mov.h"
 #include "log.h"
 
-char *mfe[] = {"bx + si", "bx + di", "bp + si", "bp + di", "si", "di", "", "bx"};
+char *mfe[] = {"bx + si", "bx + di", "bp + si", "bp + di", "si", "di", "bp", "bx"};
 char *rfe[] = {"al", "cl", "dl", "bl", "ah", "ch", "dh", "bh", "ax", "cx", "dx", "bx", "sp", "bp", "si", "di"};
 
 int mov_0(unsigned char byte_1, int fd)
@@ -48,10 +48,11 @@ int mov_0(unsigned char byte_1, int fd)
 			if (mod == 0b01)
 				data = (char)data;
 			char operator = (data < 0) ? '-' : '+';
+			int abs_disp = (data < 0) ? -(int)data : data;
 			if (d)
-				print_formated(STDOUT, "mov %s, [%s %c %d]\n", rfe[8 * w + reg], mfe[r_m], operator, -(int)data);
+				print_formated(STDOUT, "mov %s, [%s %c %d]\n", rfe[8 * w + reg], mfe[r_m], operator, abs_disp);
 			else
-				print_formated(STDOUT, "mov [%s %c %d], %s\n", mfe[r_m], operator, -(int)data, rfe[8 * w + reg]);
+				print_formated(STDOUT, "mov [%s %c %d], %s\n", mfe[r_m], operator, abs_disp, rfe[8 * w + reg]);
 		}break;
 		case 0b11:
 		{
@@ -87,7 +88,7 @@ int mov_1(unsigned char byte_1, int fd)
 				unsigned short data;
 				if (_read(fd, &addr, 2) < 0)
 					return print_errno();
-				if (_read(fd, &data, 1 + w))
+				if (_read(fd, &data, 1 + w) < 0)
 					return print_errno();
 				print_formated(STDOUT, "mov [%d], %s %d\n", addr, size[w], data);
 				break;
@@ -103,6 +104,8 @@ int mov_1(unsigned char byte_1, int fd)
 			short disp = 0;
 			if (_read(fd, &disp, mod) < 0)
 				return print_errno();
+			if (mod == 0b01)
+				disp = (char)disp;
 			unsigned short data = 0;
 			if (_read(fd, &data, 1 + w) < 0)
 				return print_errno();
@@ -143,7 +146,7 @@ int mov_3(unsigned char byte_1, int fd)
 	unsigned char w = byte_1 & 0b1;
 
 	unsigned short addr = 0;
-	if (_read(fd, &addr, 1 + w) < 0)
+	if (_read(fd, &addr, 2) < 0)
 		return print_errno();
 	print_formated(STDOUT, "mov %s, [%d]\n", rfe[8 * w], addr);
 	return 0;
@@ -154,7 +157,7 @@ int mov_4(unsigned char byte_1, int fd)
 	unsigned char w = byte_1 & 0b1;
 
 	unsigned short addr = 0;
-	if (_read(fd, &addr, 1 + w) < 0)
+	if (_read(fd, &addr, 2) < 0)
 		return print_errno();
 	print_formated(STDOUT, "mov [%d], %s\n", addr, rfe[8 * w]);
 	return 0;

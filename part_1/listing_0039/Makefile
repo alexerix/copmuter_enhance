@@ -18,7 +18,7 @@ build: $(NAME)
 $(NAME): $(OBJS)
 	$(CC) $(OBJS) /Fe$(NAME)
 
-%.obj: srcs/%.c $(HDRS)
+%.obj: %.c $(HDRS)
 	$(CC) /c $(HDRS) $< /Fo$@
 
 clean:
